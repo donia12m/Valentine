@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Marwan 💖</title>
+
+<style>
+body {
+  background: linear-gradient(#0b1522, #1b263b);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial;
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 6s infinite linear;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* envelope */
+.envelope {
+  width: 320px;
+  height: 200px;
+  background: #e63946;
+  position: relative;
+  cursor: pointer;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.lid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #d62839;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: 0.8s;
+}
+
+.envelope.open .lid {
+  transform: rotateX(180deg);
+}
+
+.letter {
+  position: absolute;
+  bottom: -100%;
+  background: white;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  padding-top: 30px;
+  transition: 0.8s;
+}
+
+.envelope.open .letter {
+  bottom: 0;
+}
+
+h2 {
+  margin: 0;
+  color: #e63946;
+}
+
+p {
+  margin-top: 10px;
+  color: #333;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope()" id="env">
+  <div class="lid"></div>
+  <div class="letter">
+    <h2>مروان ❤️</h2>
+    <p>
+      Happy Valentine’s Day<br>
+      You mean so much to me<br><br>
+      🧸💖
+    </p>
+  </div>
+</div>
+
+<script>
+function openEnvelope() {
+  document.getElementById("env").classList.add("open");
+}
+
+// hearts generator
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
